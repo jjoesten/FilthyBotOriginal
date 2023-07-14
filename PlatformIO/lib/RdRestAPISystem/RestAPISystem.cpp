@@ -8,12 +8,12 @@ static const char* MODULE_PREFIX = "RestAPISystem: ";
 
 String RestAPISystem::_systemVersion;
 
-RestAPISystem::RestAPISystem(WiFiManager& wifiManager, MQTTManager& mqttManager,
+RestAPISystem::RestAPISystem(WiFiManager& wifiManager,
             RdOTAUpdate& otaUpdate, NetLog& netLog,
             FileManager& fileManager, NTPClient& ntpClient,
             CommandScheduler& commandScheduler,
             const char* systemType, const char* systemVersion) :
-            _wifiManager(wifiManager), _mqttManager(mqttManager), 
+            _wifiManager(wifiManager), 
             _otaUpdate(otaUpdate), _netLog(netLog),
             _fileManager(fileManager), _ntpClient(ntpClient),
             _commandScheduler(commandScheduler)
@@ -40,9 +40,6 @@ void RestAPISystem::setup(RestAPIEndpoints &endpoints)
     endpoints.addEndpoint("wai", RestAPIEndpointDef::ENDPOINT_CALLBACK, RestAPIEndpointDef::ENDPOINT_GET, 
                     std::bind(&RestAPISystem::apiWifiIntAntenna, this, std::placeholders::_1, std::placeholders::_2), 
                     "Set internal WiFi Antenna");
-    endpoints.addEndpoint("mq", RestAPIEndpointDef::ENDPOINT_CALLBACK, RestAPIEndpointDef::ENDPOINT_GET, 
-                    std::bind(&RestAPISystem::apiMQTTSet, this, std::placeholders::_1, std::placeholders::_2),
-                    "Setup MQTT server/port/intopic/outtopic .. not ~ replaces / in topics");
     endpoints.addEndpoint("reset", RestAPIEndpointDef::ENDPOINT_CALLBACK, RestAPIEndpointDef::ENDPOINT_GET, 
                     std::bind(&RestAPISystem::apiReset, this, std::placeholders::_1, std::placeholders::_2), 
                     "Restart program");
@@ -55,9 +52,6 @@ void RestAPISystem::setup(RestAPIEndpoints &endpoints)
     endpoints.addEndpoint("loglevel", RestAPIEndpointDef::ENDPOINT_CALLBACK, RestAPIEndpointDef::ENDPOINT_GET, 
                     std::bind(&RestAPISystem::apiNetLogLevel, this, std::placeholders::_1, std::placeholders::_2), 
                     "Set log level");
-    endpoints.addEndpoint("logmqtt", RestAPIEndpointDef::ENDPOINT_CALLBACK, RestAPIEndpointDef::ENDPOINT_GET, 
-                    std::bind(&RestAPISystem::apiNetLogMQTT, this, std::placeholders::_1, std::placeholders::_2), 
-                    "Set log to MQTT /enable/topic");
     endpoints.addEndpoint("loghttp", RestAPIEndpointDef::ENDPOINT_CALLBACK, RestAPIEndpointDef::ENDPOINT_GET, 
                     std::bind(&RestAPISystem::apiNetLogHTTP, this, std::placeholders::_1, std::placeholders::_2), 
                     "Set log to HTTP /enable/host/port/url");
@@ -245,28 +239,7 @@ void RestAPISystem::apiWifiIntAntenna(String &reqStr, String &respStr)
     Utils::setJsonBoolResult(respStr, true);
 }
 
-void RestAPISystem::apiMQTTSet(String &reqStr, String &respStr)
-{
-    // Get Server
-    String server = RestAPIEndpoints::getNthArgStr(reqStr.c_str(), 1);
-    Log.trace("%sMQTTServer %s\n", MODULE_PREFIX, server.c_str());
-    // Get mqtt in topic
-    String inTopic = RestAPIEndpoints::getNthArgStr(reqStr.c_str(), 2);
-    inTopic.replace("~", "/");
-    Log.trace("%sMQTTInTopic %s\n", MODULE_PREFIX, inTopic.c_str());
-    // Get mqtt out topic
-    String outTopic = RestAPIEndpoints::getNthArgStr(reqStr.c_str(), 3);
-    outTopic.replace("~", "/");
-    Log.trace("%sMQTTOutTopic %s\n", MODULE_PREFIX, outTopic.c_str());
-    // Get port
-    int portNum = MQTTManager::DEFAULT_MQTT_PORT;
-    String port = RestAPIEndpoints::getNthArgStr(reqStr.c_str(), 4);
-    if (port.length() == 0)
-        portNum = port.toInt();
-    Log.trace("%sMQTTPort %d\n", MODULE_PREFIX, portNum);
-    _mqttManager.setMQTTServer(server, inTopic, outTopic, portNum);
-    Utils::setJsonBoolResult(respStr, true);
-}
+
 
 void RestAPISystem::apiReset(String &reqStr, String& respStr)
 {
@@ -285,16 +258,6 @@ void RestAPISystem::apiNetLogLevel(String &reqStr, String &respStr)
     String logLevel = RestAPIEndpoints::getNthArgStr(reqStr.c_str(), 1);
     Log.trace("%sNetLogLevel %s\n", MODULE_PREFIX, logLevel.c_str());
     _netLog.setLogLevel(logLevel.c_str());
-    Utils::setJsonBoolResult(respStr, true);
-}
-
-void RestAPISystem::apiNetLogMQTT(String &reqStr, String &respStr)
-{
-    // Set MQTT as a destination for logging
-    String onOffFlag = RestAPIEndpoints::getNthArgStr(reqStr.c_str(), 1);
-    String topicStr = RestAPIEndpoints::getNthArgStr(reqStr.c_str(), 2);
-    Log.trace("%sNetLogMQTT %s, topic %s\n", MODULE_PREFIX, onOffFlag.c_str(), topicStr.c_str());
-    _netLog.setMQTT(onOffFlag != "0", topicStr.c_str());
     Utils::setJsonBoolResult(respStr, true);
 }
 

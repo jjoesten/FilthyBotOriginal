@@ -6,7 +6,6 @@
 #include <WiFiManager.h>
 #include "RestAPIEndpoints.h"
 #include "RdOTAUpdate.h"
-#include "MQTTManager.h"
 #include "NetLog.h"
 #include "FileManager.h"
 #include "NTPClient.h"
@@ -26,7 +25,6 @@ private:
     // 3s doesn't work, 5s seems ok
     static const int DEVICE_UPDATE_DELAY_MS = 7000;
     WiFiManager& _wifiManager;
-    MQTTManager& _mqttManager;
     RdOTAUpdate& _otaUpdate;
     NetLog& _netLog;
     FileManager& _fileManager;
@@ -36,7 +34,7 @@ private:
     static String _systemVersion;
     
 public:
-    RestAPISystem(WiFiManager& wifiManager, MQTTManager& mqttManager,
+    RestAPISystem(WiFiManager& wifiManager,
                 RdOTAUpdate& otaUpdate, NetLog& netLog,
                 FileManager& fileManager, NTPClient& ntpClient,
                 CommandScheduler& commandScheduler,
@@ -56,15 +54,11 @@ public:
     void apiWifiExtAntenna(String &reqStr, String &respStr);
     void apiWifiIntAntenna(String &reqStr, String &respStr);
 
-    // MQTT settings
-    void apiMQTTSet(String &reqStr, String &respStr);
-
     // Reset machine
     void apiReset(String &reqStr, String& respStr);
 
     // Netlog settings
     void apiNetLogLevel(String &reqStr, String &respStr);
-    void apiNetLogMQTT(String &reqStr, String &respStr);
     void apiNetLogSerial(String &reqStr, String &respStr);
     void apiNetLogCmdSerial(String &reqStr, String &respStr);
     void apiNetLogHTTP(String &reqStr, String &respStr);

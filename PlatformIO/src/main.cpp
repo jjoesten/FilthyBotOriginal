@@ -90,8 +90,8 @@ RestAPIEndpoints restAPIEndpoints;
 WebServer webServer;
 
 // MQTT
-#include "MQTTManager.h"
-MQTTManager mqttManager(wifiManager, restAPIEndpoints);
+// #include "MQTTManager.h"
+// MQTTManager mqttManager(wifiManager, restAPIEndpoints);
 
 // Firmware update
 #include <RdOTAUpdate.h>
@@ -126,7 +126,7 @@ ConfigNVS wifiConfig("wifi", 100);
 ConfigNVS ntpConfig("ntp", 200);
 
 // Config for MQTT
-ConfigNVS mqttConfig("mqtt", 200);
+// ConfigNVS mqttConfig("mqtt", 200);
 
 // Config for network logging
 ConfigNVS netLogConfig("netLog", 200);
@@ -148,11 +148,11 @@ SerialConsole serialConsole;
 
 // NetLog
 #include "NetLog.h"
-NetLog netLog(Serial, mqttManager, commandSerial);
+NetLog netLog(Serial, commandSerial);
 
 // REST API System
 #include "RestAPISystem.h"
-RestAPISystem restAPISystem(wifiManager, mqttManager,
+RestAPISystem restAPISystem(wifiManager,
                             otaUpdate, netLog, fileManager, ntpClient,
                             commandScheduler,
                             systemType, systemVersion);
@@ -223,7 +223,7 @@ void setup()
     ntpConfig.setup();
 
     // MQTT Config
-    mqttConfig.setup();
+    // mqttConfig.setup();
 
     // NetLog Config
     netLogConfig.setup();
@@ -256,7 +256,7 @@ void setup()
     webServer.enableAsyncEvents("/events");
 
     // MQTT
-    mqttManager.setup(hwConfig, &mqttConfig);
+    // mqttManager.setup(hwConfig, &mqttConfig);
 
     // Network logging
     netLog.setup(&netLogConfig, wifiManager.getHostname().c_str());
@@ -273,7 +273,7 @@ void setup()
     debugLoopTimer.blockAdd(2, "Web");
     debugLoopTimer.blockAdd(3, "SysAPI");
     debugLoopTimer.blockAdd(4, "Console");
-    debugLoopTimer.blockAdd(5, "MQTT");
+    // debugLoopTimer.blockAdd(5, "MQTT");
     debugLoopTimer.blockAdd(6, "OTA");
     debugLoopTimer.blockAdd(7, "NetLog");
     debugLoopTimer.blockAdd(8, "NTP");
@@ -325,9 +325,9 @@ void loop()
     debugLoopTimer.blockEnd(4);
 
     // Service MQTT
-    debugLoopTimer.blockStart(5);
-    mqttManager.service();
-    debugLoopTimer.blockEnd(5);
+    // debugLoopTimer.blockStart(5);
+    // mqttManager.service();
+    // debugLoopTimer.blockEnd(5);
 
     // Service OTA Update
     debugLoopTimer.blockStart(6);

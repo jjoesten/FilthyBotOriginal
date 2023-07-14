@@ -7,7 +7,6 @@
 #include <ArduinoLog.h>
 #include <WiFiClient.h>
 #include <WiFiUdp.h>
-#include "MQTTManager.h"
 #include "CommandSerial.h"
 #include "RingBufferPosn.h"
 
@@ -30,9 +29,6 @@ private:
     Print& _output;
 
     // Logging destinations
-    MQTTManager& _mqttManager;
-    bool _logToMQTT;
-    String _mqttLogTopic;
     bool _logToHTTP;
     String _httpIpAddr;
     int _httpPort;
@@ -70,10 +66,9 @@ private:
     RingBufferPosn _chBufferPosn;
 
 public:
-    NetLog(Print& output, MQTTManager& mqttManager, CommandSerial& commandSerial,
+    NetLog(Print& output, CommandSerial& commandSerial,
             int pauseBufferMaxChars = 1000, uint32_t pauseTimeMs = 15000) :
         _output(output),
-        _mqttManager(mqttManager),
         _commandSerial(commandSerial),
         _chBufferPosn(pauseBufferMaxChars)
     {
@@ -82,7 +77,6 @@ public:
         _msgToLog.reserve(250);
         _curMsgLogLevel = LOG_LEVEL_SILENT;
         _loggingThreshold = LOG_LEVEL_SILENT;
-        _logToMQTT = false;
         _logToHTTP = false;
         _pConfigBase = NULL;
         _httpPort = 5076;
@@ -96,7 +90,6 @@ public:
     }
 
     void setLogLevel(const char* logLevelStr);
-    void setMQTT(bool mqttFlag, const char* mqttLogTopic);
     void setSerial(bool onOffFlag, const char* serialPortStr);
     void setCmdSerial(bool onOffFlag);
     void setHTTP(bool httpFlag, const char* ipAddr, const char* portStr, const char* httpLogUrl);

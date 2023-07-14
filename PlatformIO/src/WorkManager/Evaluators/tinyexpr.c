@@ -118,7 +118,7 @@ static double e() { return 2.71828182845904523536; }
 static double minfn(double a, double b) { return a < b ? a : b; }
 static double maxfn(double a, double b) { return a < b ? b : a; }
 
-static double random() { return rand() / ((double)RAND_MAX); };
+// static double random() { return rand() / ((double)RAND_MAX); };
 
 static const te_variable functions[] = {
 	/* must be in alphabetical order */

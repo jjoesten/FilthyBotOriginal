@@ -102,21 +102,43 @@ void FileManager::setup(ConfigBase& config, const char* pConfigPath)
         else
         {
             sdmmc_host_t host = SDSPI_HOST_DEFAULT();
-            sdspi_slot_config_t slot_config = SDSPI_SLOT_CONFIG_DEFAULT();
-            slot_config.gpio_miso = (gpio_num_t)sdMISOPin;
-            slot_config.gpio_mosi = (gpio_num_t)sdMOSIPin;
-            slot_config.gpio_sck  = (gpio_num_t)sdCLKPin;
-            slot_config.gpio_cs   = (gpio_num_t)sdCSPin;
+
+            // sdspi_slot_config_t slot_config = SDSPI_SLOT_CONFIG_DEFAULT();
+            // slot_config.gpio_miso = (gpio_num_t)sdMISOPin;
+            // slot_config.gpio_mosi = (gpio_num_t)sdMOSIPin;
+            // slot_config.gpio_sck  = (gpio_num_t)sdCLKPin;
+            // slot_config.gpio_cs   = (gpio_num_t)sdCSPin;
+
+            // Setup SPI bus
+            spi_bus_config_t bus_cfg = {
+                .mosi_io_num = sdMOSIPin,
+                .miso_io_num = sdMISOPin,
+                .sclk_io_num = sdCLKPin,
+                .quadwp_io_num = -1,
+                .quadhd_io_num = -1,
+                .max_transfer_sz = 4000
+            };
+            spi_bus_initialize(HSPI_HOST, &bus_cfg, 1);
+
+            sdspi_device_config_t slot_config = SDSPI_DEVICE_CONFIG_DEFAULT();
+            slot_config.gpio_cs = (gpio_num_t)sdCSPin;
+            slot_config.host_id = SPI2_HOST;            
+
             // Options for mounting the filesystem.
             // If format_if_mount_failed is set to true, SD card will be partitioned and formatted
             // in case when mounting fails.
-            esp_vfs_fat_sdmmc_mount_config_t mount_config = {
+            // esp_vfs_fat_sdmmc_mount_config_t mount_config = {
+            //     .format_if_mount_failed = false,
+            //     .max_files = 5
+            // };
+            esp_vfs_fat_mount_config_t mount_config = {
                 .format_if_mount_failed = false,
                 .max_files = 5
             };
 
             sdmmc_card_t* pCard;
-            esp_err_t ret = esp_vfs_fat_sdmmc_mount("/sd", &host, &slot_config, &mount_config, &pCard);
+            // esp_err_t ret = esp_vfs_fat_sdmmc_mount("/sd", &host, &slot_config, &mount_config, &pCard);
+            esp_err_t ret = esp_vfs_fat_sdspi_mount("/sd", &host, &slot_config, &mount_config, &pCard);
             if (ret != ESP_OK) {
                 if (ret == ESP_FAIL)
                     Log.warning("%ssetup failed mount SD\n", MODULE_PREFIX);

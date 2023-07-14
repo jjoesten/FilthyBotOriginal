@@ -3,6 +3,7 @@
 // Rob Dobson 2018
 
 #include "NetLog.h"
+#include <WiFi.h>
 
 void NetLog::setLogLevel(const char* logLevelStr)
 {
@@ -38,22 +39,6 @@ void NetLog::setLogLevel(const char* logLevelStr)
     }
 }
 
-void NetLog::setMQTT(bool mqttFlag, const char* mqttLogTopic)
-{
-    // Set values
-    bool dataChanged = ((_logToMQTT != mqttFlag) || (_mqttLogTopic != mqttLogTopic));
-    _logToMQTT = mqttFlag;
-    _mqttLogTopic = mqttLogTopic;
-    // Persist if changed
-    if (dataChanged)
-    {
-        if (_pConfigBase)
-        {
-            _pConfigBase->setConfigData(formConfigStr().c_str());
-            _pConfigBase->writeConfig();
-        }
-    }
-}
 
 void NetLog::setSerial(bool onOffFlag, const char* serialPortStr)
 {
@@ -166,9 +151,6 @@ void NetLog::setup(ConfigBase *pConfig, const char* systemName)
         Serial.printf("NetLog: Setup from %s\n", pConfig->getConfigCStrPtr());
     // Get the log level
     _loggingThreshold = pConfig->getLong("LogLevel", LOG_LEVEL_SILENT);
-    // Get MQTT settings
-    _logToMQTT = pConfig->getLong("MQTTFlag", 0) != 0;
-    _mqttLogTopic = pConfig->getString("MQTTTopic", "");
     // Get HTTP settings
     _logToHTTP = pConfig->getLong("HTTPFlag", 0) != 0;
     _httpIpAddr = pConfig->getString("HTTPAddr", "");
@@ -186,8 +168,8 @@ void NetLog::setup(ConfigBase *pConfig, const char* systemName)
 
     // Debug
     if (_logToSerial && _serialPort == 0)
-        Serial.printf("NetLog: logLevel %d, mqttFlag %d topic %s, httpFlag %d, ip %s, port %d, url %s, serialFlag %d, serialPort %d, cmdSerial %d, papertrailFlag %d, host %s, port %d\n",
-                _loggingThreshold, _logToMQTT, _mqttLogTopic.c_str(),
+        Serial.printf("NetLog: logLevel %d, httpFlag %d, ip %s, port %d, url %s, serialFlag %d, serialPort %d, cmdSerial %d, papertrailFlag %d, host %s, port %d\n",
+                _loggingThreshold,
                 _logToHTTP, _httpIpAddr.c_str(), _httpPort, _httpLogUrl.c_str(),
                 _logToSerial, _serialPort, _logToCommandSerial,
                 _logToPapertrail, _papertrailHost.c_str(), _papertrailPort);
@@ -197,8 +179,6 @@ String NetLog::formConfigStr()
 {
     // This string is stored in NV ram for configuration on power up
     return "{\"LogLevel\":\"" + String(_loggingThreshold) +
-                    "\",\"MQTTFlag\":\"" + String(_logToMQTT ? 1 : 0) + 
-                    "\",\"MQTTTopic\":\"" + _mqttLogTopic +
                     "\",\"HTTPFlag\":\"" + String(_logToHTTP ? 1 : 0) + 
                     "\",\"HTTPAddr\":\"" + _httpIpAddr + 
                     "\",\"HTTPPort\":\"" + String(_httpPort) + 
@@ -251,7 +231,7 @@ size_t NetLog::write(uint8_t ch)
     }
 
     // Check for log to MQTT or HTTP
-    if (!(_logToMQTT || _logToHTTP || _logToCommandSerial || _logToPapertrail))
+    if (!(_logToHTTP || _logToCommandSerial || _logToPapertrail))
         return retVal;
     
     // Check for first char on line
@@ -311,12 +291,10 @@ size_t NetLog::write(uint8_t ch)
                         }
                     }
                 }
-                if (_logToMQTT || _logToCommandSerial)
+                if (_logToCommandSerial)
                 {
                     String logStr = "{\"logLevel\":" + String(_curMsgLogLevel) + ",\"logMsg\":\"" + String(_msgToLog.c_str()) + "\"}";
-                    logStr.replace("\n","");
-                    if (_logToMQTT)
-                        _mqttManager.reportSilent(logStr.c_str());
+                    logStr.replace("\n","");                    
                     if (_logToCommandSerial)
                         _commandSerial.logMessage(logStr);
                 }
