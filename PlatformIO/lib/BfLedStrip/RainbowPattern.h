@@ -1,0 +1,20 @@
+#pragma once
+
+#include "PatternBase.h"
+#include <NeoPixelAnimator.h>
+
+
+class RainbowPattern: public PatternBase
+{
+public:
+    RainbowPattern();
+
+    void setup(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* pStrip);
+    void update();
+
+private:
+    NeoPixelAnimator animations{1};
+    void rainbowAnimUpdate(const AnimationParam& param);
+    byte* wheel(byte wheelPos);
+    void drawRainbow();
+};
