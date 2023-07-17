@@ -1,3 +1,5 @@
+#pragma once
+
 #include "NeoPixelBusLg.h"
 
 class PatternBase

@@ -9,8 +9,9 @@ RainbowPattern::RainbowPattern()
 void RainbowPattern::setup(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* pStrip)
 {
     _pStrip = pStrip;
+    _pixelCount = _pStrip->PixelCount();
 
-    drawRainbow();
+    // drawRainbow();
 
     animations.StartAnimation(0, 100, std::bind(&RainbowPattern::rainbowAnimUpdate, this, std::placeholders::_1));
 }
@@ -22,11 +23,28 @@ void RainbowPattern::update()
 
 void RainbowPattern::rainbowAnimUpdate(const AnimationParam &param)
 {
+    // if (param.state == AnimationState_Completed)
+    // {
+    //     animations.RestartAnimation(param.index);
+        
+    //     _pStrip->RotateRight(1);
+    // }
+
     if (param.state == AnimationState_Completed)
     {
         animations.RestartAnimation(param.index);
+
+        _frontPixel = (_frontPixel + 1) % _pixelCount; // Increment and wrap
         
-        _pStrip->RotateRight(1);
+        for (int i = 0; i < _pixelCount; i++)
+        {
+            // Get color from wheel
+            byte* c = wheel((i * 256 / _pixelCount) & 255);
+            RgbwColor pixelColor = RgbwColor(c[0], c[1], c[2], 0);
+            uint16_t pixelIndex = (_frontPixel + i) % _pixelCount;
+            // Set pixel on strip
+            _pStrip->SetPixelColor(pixelIndex, pixelColor);
+        }
     }
 }
 
@@ -58,15 +76,15 @@ byte *RainbowPattern::wheel(byte wheelPos)
     return c;
 }
 
-void RainbowPattern::drawRainbow()
-{
-    byte *c;
-    uint16_t pixelCount = _pStrip -> PixelCount();
-    for (int i = 0; i < pixelCount; i++)
-    {
-        c = wheel((i * 256 / pixelCount) & 255);
-        RgbwColor pixelColor = RgbwColor(c[0], c[1], c[2], 0);
+// void RainbowPattern::drawRainbow()
+// {
+//     byte *c;
+//     uint16_t pixelCount = _pStrip -> PixelCount();
+//     for (int i = 0; i < pixelCount; i++)
+//     {
+//         c = wheel((i * 256 / pixelCount) & 255);
+//         RgbwColor pixelColor = RgbwColor(c[0], c[1], c[2], 0);
 
-        _pStrip->SetPixelColor(i, pixelColor);
-    }
-}
+//         _pStrip->SetPixelColor(i, pixelColor);
+//     }
+// }

@@ -16,5 +16,7 @@ private:
     NeoPixelAnimator animations{1};
     void rainbowAnimUpdate(const AnimationParam& param);
     byte* wheel(byte wheelPos);
-    void drawRainbow();
+
+    uint16_t _pixelCount = 0;
+    uint16_t _frontPixel = 0;
 };
