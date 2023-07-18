@@ -72,14 +72,25 @@ void LedStrip::setup(ConfigBase* pConfig, const char* ledStripName)
     _pStrip->Begin();
     _pStrip->Show();
 
-    if (_activePattern)
-        delete _activePattern;
-
-    _activePattern = new RainbowPattern(_pStrip);
-    _activePattern->setup();
+    setupPattern();
 
     _isSetup = true;
 
+}
+
+void LedStrip::setupPattern()
+{
+    if (_activePattern)
+        delete _activePattern;
+    
+    if (_pattern == "Rainbow")
+        _activePattern = new RainbowPattern(_pStrip);
+    else if (_pattern == "WarmWhite")
+        _activePattern = new SingleColorPattern(_pStrip);
+    else if (_pattern == "SingleColor")
+        _activePattern = new SingleColorPattern(_pStrip);
+
+    _activePattern->setup();
 }
 
 void LedStrip::service()
@@ -109,12 +120,20 @@ void LedStrip::updateLedFromConfig(const char* pLedJson)
         changed = true;
     }
 
+    String patternParams = RdJson::getString("patternParams", "", pLedJson);
+    if (patternParams != _patternParams)
+    {
+        _patternParams = patternParams;
+        changed = true;
+    }
+
     String pattern = RdJson::getString("pattern", "", pLedJson);
     if (pattern != _pattern)
     {
         _pattern = pattern;
         changed = true;
-    }
+        setupPattern();
+    }    
 
     if (changed)
         updateNv();
@@ -142,11 +161,15 @@ void LedStrip::updateNv()
     jsonStr += _stripBrightness;
     jsonStr += ",";
     jsonStr += "\"pattern\":\"" + _pattern + "\"";
+    jsonStr += ",";
+    jsonStr += "\"patternParams\":\"" + _patternParams + "\"";
     jsonStr += "}";
     _ledNvValues.setConfigData(jsonStr.c_str());
     _ledNvValues.writeConfig();
     Log.trace("%supdateNv() : wrote %s\n", MODULE_PREFIX, _ledNvValues.getConfigCStrPtr());
 }
+
+
 
 void LedStrip::setSleepMode(bool sleep)
 {
