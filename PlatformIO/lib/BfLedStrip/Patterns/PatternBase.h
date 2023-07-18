@@ -5,9 +5,9 @@
 class PatternBase
 {
 public:
-    PatternBase();
-    virtual void setup(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* pStrip);
-    virtual void update();
+    PatternBase(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* pStrip);
+    virtual void setup() = 0;
+    virtual void update() = 0;
 
 protected:
     NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* _pStrip;

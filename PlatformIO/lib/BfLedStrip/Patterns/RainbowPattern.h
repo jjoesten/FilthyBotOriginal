@@ -7,9 +7,9 @@
 class RainbowPattern: public PatternBase
 {
 public:
-    RainbowPattern();
+    RainbowPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* pStrip);
 
-    void setup(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* pStrip);
+    void setup();
     void update();
 
 private:

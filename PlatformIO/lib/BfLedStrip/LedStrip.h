@@ -5,8 +5,8 @@
 #include "ConfigPinMap.h"
 #include <NeoPixelBusLg.h>
 
-#include "RainbowPattern.h"
-#include "SingleColorPattern.h"
+#include "Patterns/RainbowPattern.h"
+#include "Patterns/SingleColorPattern.h"
 
 class PatternBase;
 
@@ -24,6 +24,8 @@ private:
     void configChanged();
     void updateNv();
 
+    void setupPattern();
+
 private:
     String _name;
     ConfigBase* _pHwConfig;
@@ -35,6 +37,7 @@ private:
     bool _ledOn;
     uint8_t _stripBrightness;
     String _pattern;
+    String _patternParams;
 
     ConfigBase& _ledNvValues;
 
@@ -43,6 +46,5 @@ private:
     NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* _pStrip = NULL;
 
     // LED Pattern
-    RainbowPattern _rainbowPattern;
-
+    PatternBase* _activePattern;
 };
