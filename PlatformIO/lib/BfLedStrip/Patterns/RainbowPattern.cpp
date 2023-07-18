@@ -4,13 +4,11 @@
 RainbowPattern::RainbowPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* pStrip) :
     PatternBase(pStrip)
 {
-    _pStrip = pStrip;
+
 }
 
 void RainbowPattern::setup()
 {
-    _pixelCount = _pStrip->PixelCount();
-
     animations.StartAnimation(0, 100, std::bind(&RainbowPattern::rainbowAnimUpdate, this, std::placeholders::_1));
 }
 

@@ -4,7 +4,7 @@
 SingleColorPattern::SingleColorPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* pStrip) :
     PatternBase(pStrip)
 {
-    _pStrip = pStrip;
+
 }
 
 SingleColorPattern::SingleColorPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method> *pStrip, RgbwColor initialColor) :
@@ -16,7 +16,6 @@ SingleColorPattern::SingleColorPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s
 
 void SingleColorPattern::setup()
 {
-    _pixelCount = _pStrip->PixelCount();
 }
 
 void SingleColorPattern::update()

@@ -17,6 +17,5 @@ private:
     void rainbowAnimUpdate(const AnimationParam& param);
     byte* wheel(byte wheelPos);
 
-    uint16_t _pixelCount = 0;
     uint16_t _frontPixel = 0;
 };

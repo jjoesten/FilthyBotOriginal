@@ -11,4 +11,6 @@ public:
 
 protected:
     NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* _pStrip;
+
+    uint16_t _pixelCount = 0;
 };

@@ -15,6 +15,5 @@ public:
     void update();
 
 private:
-    uint16_t _pixelCount = 0;
     RgbwColor _pixelColor = RgbwColor(0,0,0,255);
 };
