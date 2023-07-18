@@ -73,6 +73,7 @@ void LedStrip::setup(ConfigBase* pConfig, const char* ledStripName)
     _pStrip->Show();
 
     Log.trace("%ssetup rainbow pattern", MODULE_PREFIX);
+
     _rainbowPattern.setup(_pStrip);
 
     _isSetup = true;

@@ -6,6 +6,7 @@
 #include <NeoPixelBusLg.h>
 
 #include "RainbowPattern.h"
+#include "SingleColorPattern.h"
 
 class PatternBase;
 
