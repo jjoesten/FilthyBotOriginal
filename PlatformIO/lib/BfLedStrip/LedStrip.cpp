@@ -72,14 +72,13 @@ void LedStrip::setup(ConfigBase* pConfig, const char* ledStripName)
     _pStrip->Begin();
     _pStrip->Show();
 
-    Log.trace("%ssetup rainbow pattern", MODULE_PREFIX);
+    if (_activePattern)
+        delete _activePattern;
 
-    _rainbowPattern.setup(_pStrip);
+    _activePattern = new RainbowPattern(_pStrip);
+    _activePattern->setup();
 
     _isSetup = true;
-
-    Log.trace("%sstart strip\n", MODULE_PREFIX);
-    
 
 }
 
@@ -87,7 +86,7 @@ void LedStrip::service()
 {
     _pStrip->SetLuminance(_stripBrightness);
 
-    _rainbowPattern.update();
+    _activePattern->update();
 
     _pStrip->Show();
 }
