@@ -7,6 +7,8 @@
 
 #include "Patterns/RainbowPattern.h"
 #include "Patterns/SingleColorPattern.h"
+#include "Patterns/FirePattern.h"
+#include "Patterns/MeteorRain.h"
 
 class PatternBase;
 
