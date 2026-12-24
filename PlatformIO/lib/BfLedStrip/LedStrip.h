@@ -19,7 +19,7 @@ public:
     void setup(ConfigBase *pConfig, const char* ledStripName);
     void service();
     const char* getConfigStrPtr();
-    void updateLedFromConfig(const char* ledStripName);
+    void updateLedFromConfig(const char* pLedJson);
     void setSleepMode(bool sleep);
 
 private:

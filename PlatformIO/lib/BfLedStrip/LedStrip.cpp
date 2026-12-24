@@ -94,6 +94,9 @@ void LedStrip::setupPattern()
     else if (_pattern == "MeteorRain")
         _activePattern = new MeteorRainPattern(_pStrip);
 
+    if (!_activePattern)
+        _activePattern = new SingleColorPattern(_pStrip);
+
     _activePattern->setup();
 }
 
