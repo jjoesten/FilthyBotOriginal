@@ -235,9 +235,10 @@ void IRAM_ATTR RampGenerator::setupNewBlock(MotionBlock *pBlock)
                                 _rawMotionHwInfo._axis[axisIdx]._pinEndStopMax;
 
             // Endstop test
-            valToTestFor = (minMaxType != AxisMinMaxBools::END_STOP_NOT_HIT) ? 
-                                _rawMotionHwInfo._axis[axisIdx]._pinEndStopMaxactLvl :
-                                !_rawMotionHwInfo._axis[axisIdx]._pinEndStopMaxactLvl;
+            bool actLvl = (minMaxIdx == AxisMinMaxBools::MIN_VAL_IDX) ? 
+                                _rawMotionHwInfo._axis[axisIdx]._pinEndStopMinactLvl : 
+                                _rawMotionHwInfo._axis[axisIdx]._pinEndStopMaxactLvl;
+            valToTestFor = (minMaxType != AxisMinMaxBools::END_STOP_NOT_HIT) ? actLvl : !actLvl;
             if (pinToTest != -1)
             {
                 _endStopChecks[_endStopCheckNum].pin = pinToTest;
