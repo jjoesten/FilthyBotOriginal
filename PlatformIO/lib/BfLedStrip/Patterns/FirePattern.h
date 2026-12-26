@@ -7,7 +7,7 @@
 class FirePattern: public PatternBase
 {
 public:
-    FirePattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* pStrip);
+    FirePattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0Sk6812Method>* pStrip);
 
     void setup();
     void update();

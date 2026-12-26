@@ -50,7 +50,7 @@ void LedStrip::setup(ConfigBase* pConfig, const char* ledStripName)
         delete _pStrip;
 
     // Create new NeoStrip
-    _pStrip = new NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>((uint16_t)_pixelCount, (uint8_t)_ledPin);
+    _pStrip = new NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0Sk6812Method>((uint16_t)_pixelCount, (uint8_t)_ledPin);
 
     // Get strip display properties
     String ledDisplayConfigStr = _ledNvValues.getConfigString();

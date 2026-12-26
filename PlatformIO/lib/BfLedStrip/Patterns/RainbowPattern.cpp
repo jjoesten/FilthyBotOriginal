@@ -1,7 +1,7 @@
 #include "RainbowPattern.h"
 #include "ArduinoLog.h"
 
-RainbowPattern::RainbowPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* pStrip) :
+RainbowPattern::RainbowPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0Sk6812Method>* pStrip) :
     PatternBase(pStrip)
 {
 

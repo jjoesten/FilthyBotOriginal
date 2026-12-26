@@ -1,7 +1,7 @@
 #include "FirePattern.h"
 #include "ArduinoLog.h"
 
-FirePattern::FirePattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method> *pStrip) :
+FirePattern::FirePattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0Sk6812Method> *pStrip) :
     PatternBase(pStrip)
 {
     _heat.resize(_pStrip->PixelCount());
@@ -47,10 +47,10 @@ void FirePattern::fireAnimUpdate(const AnimationParam &param)
         if (random(100) < _sparking)
         {
             uint8_t yb = random(7);
-            _heat[yb] = _heat[yb] + random(160, 255);
+            _heat[yb] = min(255, _heat[yb] + (int)random(160, 255));
 
             uint8_t ye = random(_pixelCount-8, _pixelCount-1);
-            _heat[ye] = _heat[ye] + random(160, 255);
+            _heat[ye] = min(255, _heat[ye] + (int)random(160, 255));
         }
 
         
@@ -70,7 +70,7 @@ void FirePattern::setPixelHeatColor(int pixel, byte temp)
     RgbwColor pixelColor;
     if (t192 > 0x80)
         pixelColor = RgbwColor(255, 255, heatramp, 0);
-    if (t192 > 0x40)
+    else if (t192 > 0x40)
         pixelColor = RgbwColor(255, heatramp, 0, 0);
     else
         pixelColor = RgbwColor(heatramp, 0, 0, 0);

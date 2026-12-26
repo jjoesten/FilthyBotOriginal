@@ -45,7 +45,7 @@ private:
 
     // NeoPixelBus objects
     uint16_t _pixelCount;
-    NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* _pStrip = NULL;
+    NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0Sk6812Method>* _pStrip = NULL;
 
     // LED Pattern
     PatternBase* _activePattern;

@@ -1,6 +1,6 @@
 #include "MeteorRain.h"
 
-MeteorRainPattern::MeteorRainPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method> *pStrip) :
+MeteorRainPattern::MeteorRainPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0Sk6812Method> *pStrip) :
     PatternBase(pStrip)
 {
 }

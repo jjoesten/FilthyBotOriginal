@@ -8,8 +8,8 @@
 class SingleColorPattern: public PatternBase
 {
 public:
-    SingleColorPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* pStrip);
-    SingleColorPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0X8Sk6812Method>* pStrip, RgbwColor initialColor);
+    SingleColorPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0Sk6812Method>* pStrip);
+    SingleColorPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp32I2s0Sk6812Method>* pStrip, RgbwColor initialColor);
 
     void setup();
     void update();
