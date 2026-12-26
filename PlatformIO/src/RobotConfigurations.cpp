@@ -285,7 +285,7 @@ const char *RobotConfigurations::_robotConfigs[] = {
 "   \"model\": \"SingleArmScara\","
 "   \"homing\":"
 "   {"
-"     \"homingSeq\":\"FR3;A-10000N;B+10000;#;A-10000n;B+10000;#;A+460;B-460;#;B-10000N;#;B-10000n;#;B+850;#;A=h;B=h;$\","
+"     \"homingSeq\":\"FR5;A+10000N;B-10000;#;A+1000n;B-1000;#;A-1000S100N;B+1000S100;#;B-10000N;#;B-1000n;#;B+1000S100N;#;B+75;#;A=h;B=h;$\","
 "     \"maxHomingSecs\": 120"
 "   }"
 "   ,"
